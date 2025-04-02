@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.LogViewerPage"
+             Title="Log Viewer">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <!-- Customer Picker -->
+        <Label Text="Select Customer" />
+        <Picker x:Name="customerPicker" Title="Choose a Name" SelectedIndexChanged="OnCustomerSelected" />
+
+        <!-- Log List -->
+        <CollectionView x:Name="logListView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="Gray" CornerRadius="10" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Date, StringFormat='Date: {0:g}'}" FontAttributes="Bold" />
+                            <Label Text="{Binding Chlorine, StringFormat='Chlorine: {0} ppm'}" />
+                            <Label Text="{Binding PH, StringFormat='pH: {0}'}" />
+                            <Label Text="{Binding FilterAction, StringFormat='Filter: {0}'}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

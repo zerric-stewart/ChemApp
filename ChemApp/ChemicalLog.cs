@@ -21,6 +21,8 @@ namespace ChemApp
         public bool MetalGon { get; set; }
         public bool AddedWater { get; set; }
         public string FilterAction { get; set; }
+        public bool IsSynced { get; set; } = false;
+
     }
 
 }
