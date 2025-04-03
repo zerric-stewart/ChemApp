@@ -11,20 +11,33 @@
         <Picker x:Name="customerPicker" Title="Choose a Name" SelectedIndexChanged="OnCustomerSelected" />
 
         <!-- Log List -->
-        <CollectionView x:Name="logListView">
+        <CollectionView x:Name="logListView" SelectionMode="Single" SelectionChanged="OnLogSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame BorderColor="Gray" CornerRadius="10" Padding="10" Margin="5">
-                        <VerticalStackLayout>
-                            <Label Text="{Binding Date, StringFormat='Date: {0:g}'}" FontAttributes="Bold" />
-                            <Label Text="{Binding Chlorine, StringFormat='Chlorine: {0} ppm'}" />
-                            <Label Text="{Binding PH, StringFormat='pH: {0}'}" />
-                            <Label Text="{Binding FilterAction, StringFormat='Filter: {0}'}" />
-                        </VerticalStackLayout>
-                    </Frame>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Execute">
+                                <SwipeItem
+                            Text="Delete"
+                            BackgroundColor="Red"
+                            Invoked="OnDeleteLog"
+                            CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame BorderColor="Gray" CornerRadius="10" Padding="10" Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Date, StringFormat='Date: {0:g}'}" FontAttributes="Bold" />
+                                <Label Text="{Binding Chlorine, StringFormat='Chlorine: {0} ppm'}" />
+                                <Label Text="{Binding PH, StringFormat='pH: {0}'}" />
+                                <Label Text="{Binding FilterAction, StringFormat='Filter: {0}'}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </SwipeView>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
 
     </VerticalStackLayout>
 </ContentPage>

@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.IO;
 
-
 namespace ChemApp
 {
     public static class MauiProgram
@@ -18,13 +17,20 @@ namespace ChemApp
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
+            // Register database service
             builder.Services.AddSingleton<ChemicalLogDatabase>(s =>
             {
                 string dbPath = Path.Combine(FileSystem.AppDataDirectory, "chemical_logs.db3");
                 return new ChemicalLogDatabase(dbPath);
             });
+
+            // Register MainPage with dependency injection
+            builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddTransient<LogViewerPage>();
+            builder.Services.AddTransient<EditLogPage>();
+
 
             return builder.Build();
         }

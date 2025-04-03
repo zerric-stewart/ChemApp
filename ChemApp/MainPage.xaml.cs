@@ -1,18 +1,24 @@
-﻿namespace ChemApp
+﻿//using CloudKit;
+
+namespace ChemApp
 {
     public partial class MainPage : ContentPage
     {
         int count = 0;
+        private readonly ChemicalLogDatabase _database;
 
-        public MainPage()
+
+        public MainPage(ChemicalLogDatabase database)
         {
             InitializeComponent();
+            _database = database;
             dateLabel.Text = DateTime.Now.ToString("g");
         }
 
+
         private async void OnSubmitClicked(object sender, EventArgs e)
         {
-            // Safety checks and parsing
+            // Parse inputs safely
             double.TryParse(chlorineReadingEntry.Text, out double chlorineReading);
             double.TryParse(chlorineAddedEntry.Text, out double chlorineAdded);
             double.TryParse(phEntry.Text, out double ph);
@@ -37,29 +43,17 @@
                 Clarify = clarifySwitch.IsToggled,
                 MetalGon = metalGonSwitch.IsToggled,
                 AddedWater = addedWaterSwitch.IsToggled,
-                FilterAction = selectedFilter
+                FilterAction = selectedFilter,
+                IsSynced = false // mark as unsynced for future sync attempt
             };
 
-            // Simple confirmation for now
-            string summary =
-                $"Name: {log.Name}\n" +
-                $"Date: {log.Date:g}\n\n" +
-                $"Chlorine Reading: {log.Chlorine} ppm\n" +
-                $"Chlorine Added: {log.ChlorineAdded} oz\n" +
-                $"pH: {log.PH}\n" +
-                $"Renew: {log.Renew} oz\n" +
-                $"Spa Up: {log.SpaUp} oz\n" +
-                $"Spa Down: {log.SpaDown} oz\n\n" +
-                $"Foam Down: {(log.FoamDown ? "Yes" : "No")}\n" +
-                $"Clarify: {(log.Clarify ? "Yes" : "No")}\n" +
-                $"Metal Gon: {(log.MetalGon ? "Yes" : "No")}\n" +
-                $"Added Water: {(log.AddedWater ? "Yes" : "No")}\n" +
-                $"Filter Action: {log.FilterAction}";
+            await _database.SaveLogAsync(log);
 
-            await DisplayAlert("Log Created", summary, "OK");
+            await DisplayAlert("Log Saved", "The chemical log has been saved locally.", "OK");
 
-            // 🔜 Later: Send this log to your Web API using HttpClient
+            // Optional: clear the form here
         }
+
 
 
 

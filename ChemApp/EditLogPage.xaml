@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.EditLogPage"
+             Title="Edit Log">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Customer Name" />
+            <Entry x:Name="nameEntry" />
+
+            <Label Text="Chlorine Reading (ppm)" />
+            <Entry x:Name="chlorineEntry" Keyboard="Numeric" />
+
+            <Label Text="Chlorine Added (oz)" />
+            <Entry x:Name="chlorineAddedEntry" Keyboard="Numeric" />
+
+            <Label Text="pH Level" />
+            <Entry x:Name="phEntry" Keyboard="Numeric" />
+
+            <Label Text="Renew (oz)" />
+            <Entry x:Name="renewEntry" Keyboard="Numeric" />
+
+            <Label Text="Spa Up (oz)" />
+            <Entry x:Name="spaUpEntry" Keyboard="Numeric" />
+
+            <Label Text="Spa Down (oz)" />
+            <Entry x:Name="spaDownEntry" Keyboard="Numeric" />
+
+            <Label Text="Foam Down" />
+            <Switch x:Name="foamDownSwitch" />
+
+            <Label Text="Clarify" />
+            <Switch x:Name="clarifySwitch" />
+
+            <Label Text="Metal Gon" />
+            <Switch x:Name="metalGonSwitch" />
+
+            <Label Text="Added Water" />
+            <Switch x:Name="addedWaterSwitch" />
+
+            <Label Text="Filter Action" />
+            <Picker x:Name="filterPicker">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Replaced</x:String>
+                        <x:String>Cleaned</x:String>
+                        <x:String>Rinsed</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button Text="Save Changes" Clicked="OnSaveClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

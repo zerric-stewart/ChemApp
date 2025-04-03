@@ -69,10 +69,16 @@
 	  <Compile Update="LogViewerPage.xaml.cs">
 	    <DependentUpon>LogViewerPage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="EditLogPage.xaml.cs">
+	    <DependentUpon>EditLogPage.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="LogViewerPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="EditLogPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
