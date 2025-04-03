@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using System.IO;
+
 
 namespace ChemApp
 {
@@ -18,6 +20,11 @@ namespace ChemApp
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<ChemicalLogDatabase>(s =>
+            {
+                string dbPath = Path.Combine(FileSystem.AppDataDirectory, "chemical_logs.db3");
+                return new ChemicalLogDatabase(dbPath);
+            });
 
             return builder.Build();
         }
