@@ -9,11 +9,22 @@
 
     <ShellContent
         Title="Home"
+        ContentTemplate="{DataTemplate local:HomePage}"
+        Route="HomePage" />
+
+    <ShellContent
+        Title="Chemical Maintenance"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
-    
-    <ShellContent 
-        Title="View Logs" 
-        ContentTemplate="{DataTemplate local:LogViewerPage}" />
+
+    <ShellContent
+        Title="Customers"
+        ContentTemplate="{DataTemplate local:CustomersPage}"
+        Route="CustomersPage" />
+
+    <ShellContent
+        Title="View Logs"
+        ContentTemplate="{DataTemplate local:LogViewerPage}"
+        Route="LogViewerPage" />
 
 </Shell>
