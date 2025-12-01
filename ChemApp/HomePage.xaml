@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.HomePage"
+             Title="Home">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="ChemApp" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource Primary}" />
+                <Label Text="Run your routes, check customers, and keep chemical records up to date." FontSize="16" TextColor="{DynamicResource SecondaryTextColor}" />
+            </VerticalStackLayout>
+
+            <Frame BackgroundColor="{DynamicResource Primary}" CornerRadius="18" Padding="18" HasShadow="True">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Today" TextColor="White" Opacity="0.8" />
+                    <Label Text="Get a jump on your next stop" TextColor="White" FontSize="22" FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="Start a log" StyleClass="PrimaryAction" Clicked="OnNavigateToMaintenance" />
+                        <Button Text="View schedule" BackgroundColor="White" TextColor="{DynamicResource Primary}" CornerRadius="10" Clicked="OnNavigateToCustomers" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+                <Frame Grid.Row="0" Grid.Column="0" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Customers" FontSize="18" FontAttributes="SemiBold" />
+                        <Label Text="See contact info, notes, and service cadence." Opacity="0.7" />
+                        <Button Text="Open" HorizontalOptions="Start" Clicked="OnNavigateToCustomers" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="0" Grid.Column="1" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Chemical maintenance" FontSize="18" FontAttributes="SemiBold" />
+                        <Label Text="Capture readings, chemicals added, and filter work." Opacity="0.7" />
+                        <HorizontalStackLayout Spacing="8">
+                            <Button Text="Chlorine" Clicked="OnNavigateToMaintenance" />
+                            <Button Text="Salt system" Clicked="OnNavigateToSalt" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="0" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Logs" FontSize="18" FontAttributes="SemiBold" />
+                        <Label Text="Review, edit, or delete past visits." Opacity="0.7" />
+                        <Button Text="Browse" HorizontalOptions="Start" Clicked="OnNavigateToLogs" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="1" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Shortcuts" FontSize="18" FontAttributes="SemiBold" />
+                        <Label Text="Jump back into the last form you used." Opacity="0.7" />
+                        <HorizontalStackLayout Spacing="8">
+                            <Button Text="Add log" Clicked="OnNavigateToMaintenance" />
+                            <Button Text="View customers" Clicked="OnNavigateToCustomers" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
