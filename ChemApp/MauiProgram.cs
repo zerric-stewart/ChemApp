@@ -26,8 +26,13 @@ namespace ChemApp
                 return new ChemicalLogDatabase(dbPath);
             });
 
-            // Register MainPage with dependency injection
+            builder.Services.AddSingleton<CustomerDirectory>();
+
+            // Register pages with dependency injection
+            builder.Services.AddSingleton<HomePage>();
             builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddSingleton<SaltSystemPage>();
+            builder.Services.AddSingleton<CustomersPage>();
             builder.Services.AddTransient<LogViewerPage>();
             builder.Services.AddTransient<EditLogPage>();
 
