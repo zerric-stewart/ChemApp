@@ -1,34 +1,14 @@
-using System.Linq;
-
 namespace ChemApp;
 
 public partial class SaltSystemPage : ContentPage
 {
     private readonly ChemicalLogDatabase _database;
-    private readonly CustomerDirectory _customerDirectory;
 
-    public SaltSystemPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory)
+    public SaltSystemPage(ChemicalLogDatabase database)
     {
         InitializeComponent();
         _database = database;
-        _customerDirectory = customerDirectory;
         dateLabel.Text = DateTime.Now.ToString("g");
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-        RefreshCustomerPicker();
-    }
-
-    void RefreshCustomerPicker()
-    {
-        var saltCustomers = _customerDirectory.Customers
-            .Where(c => c.DataSheet == DataSheetTypes.SaltSystem)
-            .Select(c => c.Name)
-            .ToList();
-
-        namePicker.ItemsSource = saltCustomers;
     }
 
     private async void OnSubmitClicked(object sender, EventArgs e)

@@ -10,7 +10,6 @@ public partial class HomePage : ContentPage
     private Task NavigateToAsync(string route) => Shell.Current.GoToAsync($"//{route}");
 
     private void OnNavigateToMaintenance(object sender, EventArgs e) => _ = NavigateToAsync(nameof(MainPage));
-    private void OnNavigateToSalt(object sender, EventArgs e) => _ = NavigateToAsync(nameof(SaltSystemPage));
 
     private void OnNavigateToCustomers(object sender, EventArgs e) => _ = NavigateToAsync(nameof(CustomersPage));
 

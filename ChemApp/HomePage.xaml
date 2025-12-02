@@ -34,10 +34,7 @@
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Chemical maintenance" FontSize="18" FontAttributes="SemiBold" />
                         <Label Text="Capture readings, chemicals added, and filter work." Opacity="0.7" />
-                        <HorizontalStackLayout Spacing="8">
-                            <Button Text="Chlorine" Clicked="OnNavigateToMaintenance" />
-                            <Button Text="Salt system" Clicked="OnNavigateToSalt" />
-                        </HorizontalStackLayout>
+                        <Button Text="Start" HorizontalOptions="Start" Clicked="OnNavigateToMaintenance" />
                     </VerticalStackLayout>
                 </Frame>
 

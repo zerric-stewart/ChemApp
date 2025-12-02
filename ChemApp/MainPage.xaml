@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ChemApp.MainPage"
-             Title="Chlorine Maintenance">
+             Title="Chemical Maintenance">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
@@ -17,7 +17,15 @@
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
                             <Label Text="Customer" />
-                            <Picker x:Name="namePicker" Title="Select name" />
+                            <Picker x:Name="namePicker" Title="Select name">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Johnson Pool</x:String>
+                                        <x:String>Smith Spa</x:String>
+                                        <x:String>Community Center</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="4">
                             <Label Text="Date" />

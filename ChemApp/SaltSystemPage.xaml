@@ -16,7 +16,15 @@
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
                             <Label Text="Customer" />
-                            <Picker x:Name="namePicker" Title="Select name" />
+                            <Picker x:Name="namePicker" Title="Select name">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Johnson Pool</x:String>
+                                        <x:String>Smith Spa</x:String>
+                                        <x:String>Community Center</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="4">
                             <Label Text="Date" />
