@@ -14,6 +14,10 @@ namespace ChemApp
 
         public string Name { get; set; }
         public DateTime Date { get; set; } = DateTime.Now;
+        public string Notes { get; set; }
+
+        public double Bleach { get; set; }
+        public double Salt { get; set; }
         public double Chlorine { get; set; }
         public double ChlorineAdded { get; set; }
         public double PH { get; set; }

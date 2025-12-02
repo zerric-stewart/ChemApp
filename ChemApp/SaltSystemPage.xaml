@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.SaltSystemPage"
+             Title="Salt System Maintenance">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Salt system maintenance" FontSize="26" FontAttributes="Bold" />
+                <Label Text="Track salt readings, spa balance, and additives for this visit." Opacity="0.7" />
+            </VerticalStackLayout>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Visit details" FontAttributes="SemiBold" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Customer" />
+                            <Picker x:Name="namePicker" Title="Select name">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Johnson Pool</x:String>
+                                        <x:String>Smith Spa</x:String>
+                                        <x:String>Community Center</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Date" />
+                            <Frame BorderColor="{DynamicResource Primary}" CornerRadius="8" Padding="8" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                                <Label x:Name="dateLabel" />
+                            </Frame>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Notes" FontAttributes="SemiBold" />
+                    <Editor x:Name="notesEditor" Placeholder="Visit notes, special instructions, or observations" AutoSize="TextChanges" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Salt system readings" FontAttributes="SemiBold" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                            <Label Text="Bleach (oz)" />
+                            <Entry x:Name="bleachEntry" Keyboard="Numeric" Placeholder="Enter oz" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                            <Label Text="Salt (lbs)" />
+                            <Entry x:Name="saltEntry" Keyboard="Numeric" Placeholder="Enter amount" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                            <Label Text="Chlorine (ppm)" />
+                            <Entry x:Name="chlorineReadingEntry" Keyboard="Numeric" Placeholder="0 - 10" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Balancing" FontAttributes="SemiBold" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Spa Up (oz)" />
+                            <Entry x:Name="spaUpEntry" Keyboard="Numeric" Placeholder="Enter oz" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Spa Down (oz)" />
+                            <Entry x:Name="spaDownEntry" Keyboard="Numeric" Placeholder="Enter oz" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Water care" FontAttributes="SemiBold" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                            <Label Text="Foam Down" />
+                            <Switch x:Name="foamDownSwitch" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                            <Label Text="Clarify" />
+                            <Switch x:Name="clarifySwitch" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                            <Label Text="Metal Gon" />
+                            <Switch x:Name="metalGonSwitch" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                            <Label Text="Added water" />
+                            <Switch x:Name="addedWaterSwitch" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Filters" FontAttributes="SemiBold" />
+                    <Picker x:Name="filtersPicker" Title="Select action">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Replaced</x:String>
+                                <x:String>Cleaned</x:String>
+                                <x:String>Rinsed</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Submit salt log" Clicked="OnSubmitClicked" HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
