@@ -1,4 +1,6 @@
-﻿//using CloudKit;
+//using CloudKit;
+
+using System.Linq;
 
 namespace ChemApp
 {
@@ -6,13 +8,31 @@ namespace ChemApp
     {
         int count = 0;
         private readonly ChemicalLogDatabase _database;
+        private readonly CustomerDirectory _customerDirectory;
 
 
-        public MainPage(ChemicalLogDatabase database)
+        public MainPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory)
         {
             InitializeComponent();
             _database = database;
+            _customerDirectory = customerDirectory;
             dateLabel.Text = DateTime.Now.ToString("g");
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            RefreshCustomerPicker();
+        }
+
+        private void RefreshCustomerPicker()
+        {
+            var chlorineCustomers = _customerDirectory.Customers
+                .Where(c => c.DataSheet == DataSheetTypes.Chlorine)
+                .Select(c => c.Name)
+                .ToList();
+
+            namePicker.ItemsSource = chlorineCustomers;
         }
 
 
