@@ -1,0 +1,83 @@
+ChemApp - Known Issues
+======================
+Generated: 2026-02-25
+
+BUGS / LIKELY CRASHES
+---------------------
+1. CustomerDirectory not registered in DI
+   - MainPage takes CustomerDirectory as a constructor argument, but MauiProgram.cs
+     never registers it with builder.Services.
+   - The app will crash when navigating to MainPage.
+
+2. CustomerProfile defined twice, differently
+   - CustomerProfile.cs: full class with INotifyPropertyChanged and a DataSheet property.
+   - CustomersPage.xaml.cs (line 52): a record CustomerProfile(...) WITHOUT DataSheet.
+   - Same name, same namespace, two different types. Causes compile error or silent shadowing.
+
+3. EditLogPage constructor cannot be resolved by DI
+   - Constructor signature: EditLogPage(ChemicalLogDatabase database, ChemicalLog log)
+   - ChemicalLog is not a DI service, so the container cannot build EditLogPage.
+   - Registered as Transient in MauiProgram.cs, but Shell navigation via QueryProperty
+     cannot wire this up cleanly.
+
+4. SaltSystemPage is completely unreachable
+   - The page exists in the project but is never added to AppShell.xaml.
+   - It is also never registered in MauiProgram.cs.
+   - Salt system customers (e.g. Hilltop Retreat) have no page to navigate to.
+
+5. Customer data seeded in two separate places, out of sync
+   - CustomerDirectory.Seed() in CustomerProfile.cs (used by MainPage).
+   - CustomersPage.SeedCustomers() in CustomersPage.xaml.cs (used by the customers list).
+   - These are independent and can drift. CustomerDirectory knows about DataSheet types;
+     the CustomersPage record does not.
+
+
+CODE QUALITY ISSUES
+-------------------
+6. Dead field in MainPage.xaml.cs
+   - int count = 0; is never read or written after initialization.
+
+7. Hardcoded customer names in XAML
+   - MainPage.xaml and SaltSystemPage.xaml both have hardcoded x:Array customer lists.
+   - MainPage code-behind immediately overwrites them in RefreshCustomerPicker(), making
+     the XAML entries dead and misleading.
+   - SaltSystemPage never overrides them, so it shows the wrong customers.
+
+8. Form not cleared after submission
+   - A comment in MainPage.xaml.cs acknowledges this: // Optional: clear the form here
+   - After submitting a log, all fields stay filled, making it easy to accidentally resubmit.
+
+9. EditLogPage populates fields twice
+   - The constructor manually populates all fields (lines 43-54).
+   - The Log property setter does the exact same thing again (lines 19-31).
+   - One of these is fully redundant.
+
+10. Notes field missing from chlorine maintenance form and edit form
+    - ChemicalLog has a Notes property.
+    - SaltSystemPage has a notes editor.
+    - MainPage (chlorine) and EditLogPage have no notes field, so notes are silently
+      dropped for chlorine logs.
+
+11. LogViewerPage does not refresh after editing a log
+    - After editing a log and navigating back, OnAppearing reloads allLogs and repopulates
+      the customer picker, but does not re-apply the current customer filter.
+    - The list stays stale until the user manually re-selects a customer.
+
+12. Commented-out import in MainPage.xaml.cs
+    - //using CloudKit; at the top of the file is leftover and should be removed.
+
+
+PRIORITY SUMMARY
+----------------
+HIGH   - Issue 1: CustomerDirectory not in DI
+HIGH   - Issue 2: Duplicate CustomerProfile type
+HIGH   - Issue 3: EditLogPage DI constructor mismatch
+HIGH   - Issue 4: SaltSystemPage unreachable
+MEDIUM - Issue 5: Customer seeding in two places, out of sync
+MEDIUM - Issue 8: Form not cleared after submit
+MEDIUM - Issue 10: Notes field missing from chlorine form and edit page
+MEDIUM - Issue 11: Stale log list after edit
+LOW    - Issue 6: Dead 'count' field
+LOW    - Issue 7: Hardcoded XAML customer names
+LOW    - Issue 9: Duplicate field population in EditLogPage
+LOW    - Issue 12: Commented-out import

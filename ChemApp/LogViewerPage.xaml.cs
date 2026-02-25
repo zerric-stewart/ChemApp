@@ -21,12 +21,20 @@ public partial class LogViewerPage : ContentPage
     {
         base.OnAppearing();
 
-        // Load logs from the database
         allLogs = await _database.GetLogsAsync();
 
-        // Populate Picker
         var customerNames = allLogs.Select(l => l.Name).Distinct().ToList();
+        var previousSelection = customerPicker.SelectedItem?.ToString();
         customerPicker.ItemsSource = customerNames;
+
+        // Re-apply filter if a customer was already selected
+        if (previousSelection != null && customerNames.Contains(previousSelection))
+        {
+            customerPicker.SelectedItem = previousSelection;
+            filteredLogs.Clear();
+            foreach (var log in allLogs.Where(l => l.Name == previousSelection))
+                filteredLogs.Add(log);
+        }
     }
 
     private void OnCustomerSelected(object sender, EventArgs e)
@@ -46,7 +54,7 @@ public partial class LogViewerPage : ContentPage
         var selectedLog = e.CurrentSelection.FirstOrDefault() as ChemicalLog;
         if (selectedLog == null) return;
 
-        // Optionally navigate to an EditPage — or just repopulate fields
+        // Optionally navigate to an EditPage ï¿½ or just repopulate fields
         await Shell.Current.GoToAsync(nameof(EditLogPage), true, new Dictionary<string, object>
         {
             { "Log", selectedLog }

@@ -3,12 +3,24 @@ namespace ChemApp;
 public partial class SaltSystemPage : ContentPage
 {
     private readonly ChemicalLogDatabase _database;
+    private readonly CustomerDirectory _customerDirectory;
 
-    public SaltSystemPage(ChemicalLogDatabase database)
+    public SaltSystemPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory)
     {
         InitializeComponent();
         _database = database;
+        _customerDirectory = customerDirectory;
         dateLabel.Text = DateTime.Now.ToString("g");
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        var saltCustomers = _customerDirectory.Customers
+            .Where(c => c.DataSheet == DataSheetTypes.SaltSystem)
+            .Select(c => c.Name)
+            .ToList();
+        namePicker.ItemsSource = saltCustomers;
     }
 
     private async void OnSubmitClicked(object sender, EventArgs e)
@@ -42,5 +54,23 @@ public partial class SaltSystemPage : ContentPage
 
         await _database.SaveLogAsync(log);
         await DisplayAlert("Log Saved", "The salt system log has been saved locally.", "OK");
+
+        ClearForm();
+    }
+
+    private void ClearForm()
+    {
+        namePicker.SelectedIndex = -1;
+        notesEditor.Text = string.Empty;
+        bleachEntry.Text = string.Empty;
+        saltEntry.Text = string.Empty;
+        chlorineReadingEntry.Text = string.Empty;
+        spaUpEntry.Text = string.Empty;
+        spaDownEntry.Text = string.Empty;
+        foamDownSwitch.IsToggled = false;
+        clarifySwitch.IsToggled = false;
+        metalGonSwitch.IsToggled = false;
+        addedWaterSwitch.IsToggled = false;
+        filtersPicker.SelectedIndex = -1;
     }
 }

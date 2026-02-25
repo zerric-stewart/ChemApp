@@ -1,12 +1,9 @@
-//using CloudKit;
-
 using System.Linq;
 
 namespace ChemApp
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
         private readonly ChemicalLogDatabase _database;
         private readonly CustomerDirectory _customerDirectory;
 
@@ -53,6 +50,7 @@ namespace ChemApp
             {
                 Name = selectedName,
                 Date = DateTime.Now,
+                Notes = notesEditor.Text,
                 Chlorine = chlorineReading,
                 ChlorineAdded = chlorineAdded,
                 PH = ph,
@@ -71,7 +69,24 @@ namespace ChemApp
 
             await DisplayAlert("Log Saved", "The chemical log has been saved locally.", "OK");
 
-            // Optional: clear the form here
+            ClearForm();
+        }
+
+        private void ClearForm()
+        {
+            namePicker.SelectedIndex = -1;
+            chlorineReadingEntry.Text = string.Empty;
+            chlorineAddedEntry.Text = string.Empty;
+            phEntry.Text = string.Empty;
+            renewEntry.Text = string.Empty;
+            spaUpEntry.Text = string.Empty;
+            spaDownEntry.Text = string.Empty;
+            foamDownSwitch.IsToggled = false;
+            clarifySwitch.IsToggled = false;
+            metalGonSwitch.IsToggled = false;
+            addedWaterSwitch.IsToggled = false;
+            notesEditor.Text = string.Empty;
+            filtersPicker.SelectedIndex = -1;
         }
 
 

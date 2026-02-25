@@ -23,6 +23,11 @@
         Route="CustomersPage" />
 
     <ShellContent
+        Title="Salt System Maintenance"
+        ContentTemplate="{DataTemplate local:SaltSystemPage}"
+        Route="SaltSystemPage" />
+
+    <ShellContent
         Title="View Logs"
         ContentTemplate="{DataTemplate local:LogViewerPage}"
         Route="LogViewerPage" />

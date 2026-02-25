@@ -12,19 +12,11 @@
 
             <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Visit details" FontAttributes="SemiBold" />
+                    <Label Text="Visit details" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
                             <Label Text="Customer" />
-                            <Picker x:Name="namePicker" Title="Select name">
-                                <Picker.ItemsSource>
-                                    <x:Array Type="{x:Type x:String}">
-                                        <x:String>Johnson Pool</x:String>
-                                        <x:String>Smith Spa</x:String>
-                                        <x:String>Community Center</x:String>
-                                    </x:Array>
-                                </Picker.ItemsSource>
-                            </Picker>
+                            <Picker x:Name="namePicker" Title="Select name" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="4">
                             <Label Text="Date" />
@@ -38,14 +30,14 @@
 
             <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="Notes" FontAttributes="SemiBold" />
+                    <Label Text="Notes" FontAttributes="Bold" />
                     <Editor x:Name="notesEditor" Placeholder="Visit notes, special instructions, or observations" AutoSize="TextChanges" />
                 </VerticalStackLayout>
             </Frame>
 
             <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Salt system readings" FontAttributes="SemiBold" />
+                    <Label Text="Salt system readings" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
                         <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
                             <Label Text="Bleach (oz)" />
@@ -65,7 +57,7 @@
 
             <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Balancing" FontAttributes="SemiBold" />
+                    <Label Text="Balancing" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
                         <VerticalStackLayout Grid.Column="0" Spacing="4">
                             <Label Text="Spa Up (oz)" />
@@ -81,7 +73,7 @@
 
             <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Water care" FontAttributes="SemiBold" />
+                    <Label Text="Water care" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
                         <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
                             <Label Text="Foam Down" />
@@ -105,7 +97,7 @@
 
             <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Filters" FontAttributes="SemiBold" />
+                    <Label Text="Filters" FontAttributes="Bold" />
                     <Picker x:Name="filtersPicker" Title="Select action">
                         <Picker.ItemsSource>
                             <x:Array Type="{x:Type x:String}">

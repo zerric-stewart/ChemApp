@@ -10,6 +10,9 @@
             <Label Text="Customer Name" />
             <Entry x:Name="nameEntry" />
 
+            <Label Text="Notes" />
+            <Editor x:Name="notesEditor" Placeholder="Visit notes, special instructions, or observations" AutoSize="TextChanges" />
+
             <Label Text="Chlorine Reading (ppm)" />
             <Entry x:Name="chlorineEntry" Keyboard="Numeric" />
 
