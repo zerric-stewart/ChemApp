@@ -14,4 +14,6 @@ public partial class HomePage : ContentPage
     private void OnNavigateToCustomers(object sender, EventArgs e) => _ = NavigateToAsync(nameof(CustomersPage));
 
     private void OnNavigateToLogs(object sender, EventArgs e) => _ = NavigateToAsync(nameof(LogViewerPage));
+
+    private void OnNavigateToRoutes(object sender, EventArgs e) => _ = NavigateToAsync(nameof(RoutesPage));
 }
