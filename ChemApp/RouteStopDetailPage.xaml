@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.RouteStopDetailPage"
+             Title="Stop Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="customerNameLabel" FontSize="26" FontAttributes="Bold" />
+                <Label x:Name="servicePlanLabel" Opacity="0.6" FontSize="15" />
+            </VerticalStackLayout>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Location" FontAttributes="Bold" />
+                    <Label x:Name="locationLabel" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Contact" FontAttributes="Bold" />
+                    <Label x:Name="contactLabel" />
+                    <Label x:Name="phoneLabel" TextColor="{DynamicResource Primary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Notes" FontAttributes="Bold" />
+                    <Label x:Name="notesLabel" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Service type" FontAttributes="Bold" />
+                    <Label x:Name="dataSheetLabel" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button x:Name="startLogButton"
+                    Text="Start Log"
+                    HorizontalOptions="Fill"
+                    Clicked="OnStartLogClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

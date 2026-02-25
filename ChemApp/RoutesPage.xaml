@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.RoutesPage"
+             Title="Routes">
+
+    <Grid RowDefinitions="Auto,*">
+        <Button Grid.Row="0"
+                Text="+ Add Route"
+                Margin="16,12"
+                HorizontalOptions="Start"
+                Clicked="OnAddRouteClicked" />
+
+        <CollectionView Grid.Row="1"
+                        x:Name="routesCollection"
+                        Margin="16,0,16,16"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="10" Padding="12" Margin="0,6" HasShadow="True"
+                           BackgroundColor="{DynamicResource CardBackgroundColor}">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding DayOfWeek}" Opacity="0.6" FontSize="13" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Edit"
+                                    FontSize="13"
+                                    Padding="10,6"
+                                    Margin="4,0"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{DynamicResource Primary}"
+                                    BorderColor="{DynamicResource Primary}"
+                                    BorderWidth="1"
+                                    CornerRadius="6"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEditRouteClicked" />
+
+                            <Button Grid.Column="2"
+                                    Text="View"
+                                    FontSize="13"
+                                    Padding="10,6"
+                                    BackgroundColor="{DynamicResource Primary}"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnViewRouteClicked" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Label Text="No routes yet." HorizontalOptions="Center" Opacity="0.5" />
+                    <Label Text="Tap '+ Add Route' to create one." HorizontalOptions="Center" Opacity="0.4" FontSize="13" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

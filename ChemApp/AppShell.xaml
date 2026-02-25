@@ -32,4 +32,9 @@
         ContentTemplate="{DataTemplate local:LogViewerPage}"
         Route="LogViewerPage" />
 
+    <ShellContent
+        Title="Routes"
+        ContentTemplate="{DataTemplate local:RoutesPage}"
+        Route="RoutesPage" />
+
 </Shell>

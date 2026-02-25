@@ -26,6 +26,12 @@ namespace ChemApp
                 return new ChemicalLogDatabase(dbPath);
             });
 
+            builder.Services.AddSingleton<RouteDatabase>(s =>
+            {
+                string dbPath = Path.Combine(FileSystem.AppDataDirectory, "routes.db3");
+                return new RouteDatabase(dbPath);
+            });
+
             // Register shared services
             builder.Services.AddSingleton<CustomerDirectory>();
 
@@ -36,6 +42,12 @@ namespace ChemApp
             builder.Services.AddTransient<LogViewerPage>();
             builder.Services.AddTransient<EditLogPage>();
             builder.Services.AddTransient<SaltSystemPage>();
+            builder.Services.AddSingleton<RoutesPage>();
+            builder.Services.AddTransient<RouteDetailPage>();
+            builder.Services.AddTransient<RouteStopDetailPage>();
+            builder.Services.AddTransient<RouteChlorineLogPage>();
+            builder.Services.AddTransient<RouteSaltLogPage>();
+            builder.Services.AddTransient<EditRoutePage>();
 
 
             return builder.Build();

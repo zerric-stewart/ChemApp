@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.EditRoutePage"
+             Title="Edit Route">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Spacing="2">
+                <Label x:Name="pageTitleLabel" FontSize="24" FontAttributes="Bold" />
+                <Label Text="Configure route name, day, and stop order." Opacity="0.6" />
+            </VerticalStackLayout>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Route details" FontAttributes="Bold" />
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Route name" />
+                        <Entry x:Name="routeNameEntry" Placeholder="e.g. Monday North Loop" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Day of week" />
+                        <Picker x:Name="dayPicker" Title="Select day">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Monday</x:String>
+                                    <x:String>Tuesday</x:String>
+                                    <x:String>Wednesday</x:String>
+                                    <x:String>Thursday</x:String>
+                                    <x:String>Friday</x:String>
+                                    <x:String>Saturday</x:String>
+                                    <x:String>Sunday</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Add customer stop" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Picker Grid.Column="0"
+                                x:Name="customerPicker"
+                                Title="Select customer" />
+                        <Button Grid.Column="1"
+                                Text="Add"
+                                Clicked="OnAddCustomerClicked"
+                                Padding="14,0"
+                                CornerRadius="6" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Stops (in order)" FontAttributes="Bold" />
+                    <Label Text="Use the ↑ ↓ buttons to reorder." Opacity="0.5" FontSize="12" />
+
+                    <CollectionView x:Name="stopsCollection" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" Padding="0,4" ColumnSpacing="8">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Position, StringFormat='#{0}'}"
+                                           VerticalOptions="Center"
+                                           Opacity="0.5"
+                                           FontSize="13"
+                                           WidthRequest="28" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding CustomerName}"
+                                           VerticalOptions="Center"
+                                           FontSize="15" />
+                                    <HorizontalStackLayout Grid.Column="2" Spacing="4">
+                                        <Button Text="↑"
+                                                FontSize="14"
+                                                Padding="8,4"
+                                                CornerRadius="4"
+                                                BackgroundColor="{DynamicResource Primary}"
+                                                TextColor="White"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnMoveUpClicked" />
+                                        <Button Text="↓"
+                                                FontSize="14"
+                                                Padding="8,4"
+                                                CornerRadius="4"
+                                                BackgroundColor="{DynamicResource Primary}"
+                                                TextColor="White"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnMoveDownClicked" />
+                                    </HorizontalStackLayout>
+                                    <Button Grid.Column="3"
+                                            Text="✕"
+                                            FontSize="14"
+                                            Padding="8,4"
+                                            CornerRadius="4"
+                                            BackgroundColor="#cc3333"
+                                            TextColor="White"
+                                            CommandParameter="{Binding .}"
+                                            Clicked="OnDeleteStopClicked" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                        <CollectionView.EmptyView>
+                            <Label Text="No stops added yet." Opacity="0.4" FontSize="13" Margin="0,4" />
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Save Route"
+                    Clicked="OnSaveClicked"
+                    HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
