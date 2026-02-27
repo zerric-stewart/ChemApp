@@ -10,18 +10,16 @@
                 <Label Text="Run your routes, check customers, and keep chemical records up to date." FontSize="16" TextColor="{DynamicResource SecondaryTextColor}" />
             </VerticalStackLayout>
 
-            <Frame BackgroundColor="{DynamicResource Primary}" CornerRadius="18" Padding="18" HasShadow="True">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Today" TextColor="White" Opacity="0.8" />
-                    <Label Text="Get a jump on your next stop" TextColor="White" FontSize="22" FontAttributes="Bold" />
-                    <HorizontalStackLayout Spacing="12">
-                        <Button Text="Start a log" StyleClass="PrimaryAction" Clicked="OnNavigateToMaintenance" />
-                        <Button Text="View schedule" BackgroundColor="White" TextColor="{DynamicResource Primary}" CornerRadius="10" Clicked="OnNavigateToCustomers" />
-                    </HorizontalStackLayout>
+            <Frame BackgroundColor="{DynamicResource Primary}" CornerRadius="18" Padding="22" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Today's routes" TextColor="White" Opacity="0.8" />
+                    <Label Text="Routes" TextColor="White" FontSize="32" FontAttributes="Bold" />
+                    <Label Text="Run your stops, track completions, and log chemicals along the way." TextColor="White" Opacity="0.85" />
+                    <Button Text="Open Routes" BackgroundColor="White" TextColor="{DynamicResource Primary}" CornerRadius="10" FontAttributes="Bold" HorizontalOptions="Start" Clicked="OnNavigateToRoutes" />
                 </VerticalStackLayout>
             </Frame>
 
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="12" ColumnSpacing="12">
                 <Frame Grid.Row="0" Grid.Column="0" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Customers" FontSize="18" FontAttributes="Bold" />
@@ -38,33 +36,19 @@
                     </VerticalStackLayout>
                 </Frame>
 
-                <Frame Grid.Row="1" Grid.Column="0" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <Frame Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="Logs" FontSize="18" FontAttributes="Bold" />
                         <Label Text="Review, edit, or delete past visits." Opacity="0.7" />
                         <Button Text="Browse" HorizontalOptions="Start" Clicked="OnNavigateToLogs" />
                     </VerticalStackLayout>
                 </Frame>
-
-                <Frame Grid.Row="1" Grid.Column="1" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Routes" FontSize="18" FontAttributes="Bold" />
-                        <Label Text="View your daily routes and log stops along the way." Opacity="0.7" />
-                        <Button Text="Open" HorizontalOptions="Start" Clicked="OnNavigateToRoutes" />
-                    </VerticalStackLayout>
-                </Frame>
-
-                <Frame Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="14" Padding="16" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Shortcuts" FontSize="18" FontAttributes="Bold" />
-                        <Label Text="Jump back into the last form you used." Opacity="0.7" />
-                        <HorizontalStackLayout Spacing="8">
-                            <Button Text="Add log" Clicked="OnNavigateToMaintenance" />
-                            <Button Text="View customers" Clicked="OnNavigateToCustomers" />
-                        </HorizontalStackLayout>
-                    </VerticalStackLayout>
-                </Frame>
             </Grid>
+            <Button Text="Sign Out" Clicked="OnSignOutClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource Primary}"
+                    HorizontalOptions="Fill" />
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

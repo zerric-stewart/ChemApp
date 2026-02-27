@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChemApp.EditCustomerPage"
+             Title="Customer">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Name" />
+                    <Entry x:Name="nameEntry" Placeholder="Customer name" />
+
+                    <Label Text="Location" />
+                    <Entry x:Name="locationEntry" Placeholder="City, State" />
+
+                    <Label Text="Service plan" />
+                    <Entry x:Name="servicePlanEntry" Placeholder="e.g. Weekly service" />
+
+                    <Label Text="Contact" />
+                    <Entry x:Name="contactEntry" Placeholder="Contact name" />
+
+                    <Label Text="Phone" />
+                    <Entry x:Name="phoneEntry" Keyboard="Telephone" Placeholder="(555) 000-0000" />
+
+                    <Label Text="Notes" />
+                    <Editor x:Name="notesEditor" Placeholder="Service notes, access info, etc." AutoSize="TextChanges" />
+
+                    <Label Text="Data sheet type" />
+                    <Picker x:Name="dataSheetPicker" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button x:Name="saveButton" Text="Save" Clicked="OnSaveClicked" HorizontalOptions="Fill" />
+            <Button x:Name="deleteButton" Text="Delete customer" BackgroundColor="#CC3333" TextColor="White"
+                    Clicked="OnDeleteClicked" HorizontalOptions="Fill" IsVisible="False" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

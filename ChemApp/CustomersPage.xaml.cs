@@ -32,5 +32,26 @@ public partial class CustomersPage : ContentPage
         }
     }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        ApplyFilter(customerSearchBar.Text ?? string.Empty);
+    }
+
     private void OnSearchTextChanged(object sender, TextChangedEventArgs e) => ApplyFilter(e.NewTextValue ?? string.Empty);
+
+    private async void OnAddCustomerClicked(object sender, EventArgs e)
+    {
+        _customerDirectory.SelectedCustomer = null;
+        await Shell.Current.GoToAsync(nameof(EditCustomerPage));
+    }
+
+    private async void OnCustomerTapped(object sender, TappedEventArgs e)
+    {
+        if (e.Parameter is CustomerProfile customer)
+        {
+            _customerDirectory.SelectedCustomer = customer;
+            await Shell.Current.GoToAsync(nameof(EditCustomerPage));
+        }
+    }
 }

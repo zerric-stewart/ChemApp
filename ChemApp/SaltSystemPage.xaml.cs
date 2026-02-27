@@ -4,12 +4,14 @@ public partial class SaltSystemPage : ContentPage
 {
     private readonly ChemicalLogDatabase _database;
     private readonly CustomerDirectory _customerDirectory;
+    private readonly SupabaseService _supabase;
 
-    public SaltSystemPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory)
+    public SaltSystemPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory, SupabaseService supabase)
     {
         InitializeComponent();
         _database = database;
         _customerDirectory = customerDirectory;
+        _supabase = supabase;
         dateLabel.Text = DateTime.Now.ToString("g");
     }
 
@@ -53,7 +55,16 @@ public partial class SaltSystemPage : ContentPage
         };
 
         await _database.SaveLogAsync(log);
-        await DisplayAlert("Log Saved", "The salt system log has been saved locally.", "OK");
+
+        var remoteId = await _supabase.InsertLogAsync(log);
+        if (remoteId != null)
+        {
+            log.RemoteId = remoteId;
+            log.IsSynced = true;
+            await _database.UpdateLogAsync(log);
+        }
+
+        await DisplayAlert("Log Saved", "The salt system log has been saved.", "OK");
 
         ClearForm();
     }

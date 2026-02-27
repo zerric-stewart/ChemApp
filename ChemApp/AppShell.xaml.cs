@@ -7,6 +7,7 @@ namespace ChemApp
             InitializeComponent();
 
             Routing.RegisterRoute(nameof(EditLogPage), typeof(EditLogPage));
+            Routing.RegisterRoute(nameof(EditCustomerPage), typeof(EditCustomerPage));
             Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
             Routing.RegisterRoute(nameof(LogViewerPage), typeof(LogViewerPage));
             Routing.RegisterRoute(nameof(CustomersPage), typeof(CustomersPage));

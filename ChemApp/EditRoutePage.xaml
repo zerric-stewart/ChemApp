@@ -113,6 +113,14 @@
             <Button Text="Save Route"
                     Clicked="OnSaveClicked"
                     HorizontalOptions="Fill" />
+
+            <Button x:Name="deleteRouteButton"
+                    Text="Delete Route"
+                    BackgroundColor="#CC3333"
+                    TextColor="White"
+                    Clicked="OnDeleteRouteClicked"
+                    HorizontalOptions="Fill"
+                    IsVisible="False" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

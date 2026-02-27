@@ -33,6 +33,8 @@ namespace ChemApp
         public string FilterAction { get; set; }
 
         public bool IsSynced { get; set; } = false;
+
+        public string? RemoteId { get; set; }
     }
 
 

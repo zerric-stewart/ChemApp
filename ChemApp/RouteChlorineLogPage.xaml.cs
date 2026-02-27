@@ -5,6 +5,7 @@ namespace ChemApp
     public partial class RouteChlorineLogPage : ContentPage
     {
         private readonly ChemicalLogDatabase _database;
+        private readonly SupabaseService _supabase;
 
         private string _customerName = string.Empty;
         public string CustomerName
@@ -20,10 +21,11 @@ namespace ChemApp
             set { _routeId = value; }
         }
 
-        public RouteChlorineLogPage(ChemicalLogDatabase database)
+        public RouteChlorineLogPage(ChemicalLogDatabase database, SupabaseService supabase)
         {
             InitializeComponent();
             _database = database;
+            _supabase = supabase;
         }
 
         protected override void OnAppearing()
@@ -65,7 +67,16 @@ namespace ChemApp
             };
 
             await _database.SaveLogAsync(log);
-            await DisplayAlert("Log Saved", "The chemical log has been saved locally.", "OK");
+
+            var remoteId = await _supabase.InsertLogAsync(log);
+            if (remoteId != null)
+            {
+                log.RemoteId = remoteId;
+                log.IsSynced = true;
+                await _database.UpdateLogAsync(log);
+            }
+
+            await DisplayAlert("Log Saved", "The chemical log has been saved.", "OK");
 
             await Shell.Current.GoToAsync("../..");
         }

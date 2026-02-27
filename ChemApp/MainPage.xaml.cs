@@ -6,13 +6,14 @@ namespace ChemApp
     {
         private readonly ChemicalLogDatabase _database;
         private readonly CustomerDirectory _customerDirectory;
+        private readonly SupabaseService _supabase;
 
-
-        public MainPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory)
+        public MainPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory, SupabaseService supabase)
         {
             InitializeComponent();
             _database = database;
             _customerDirectory = customerDirectory;
+            _supabase = supabase;
             dateLabel.Text = DateTime.Now.ToString("g");
         }
 
@@ -67,7 +68,15 @@ namespace ChemApp
 
             await _database.SaveLogAsync(log);
 
-            await DisplayAlert("Log Saved", "The chemical log has been saved locally.", "OK");
+            var remoteId = await _supabase.InsertLogAsync(log);
+            if (remoteId != null)
+            {
+                log.RemoteId = remoteId;
+                log.IsSynced = true;
+                await _database.UpdateLogAsync(log);
+            }
+
+            await DisplayAlert("Log Saved", "The chemical log has been saved.", "OK");
 
             ClearForm();
         }

@@ -3,16 +3,19 @@ namespace ChemApp
     public partial class RoutesPage : ContentPage
     {
         private readonly RouteDatabase _routeDatabase;
+        private readonly SupabaseService _supabase;
 
-        public RoutesPage(RouteDatabase routeDatabase)
+        public RoutesPage(RouteDatabase routeDatabase, SupabaseService supabase)
         {
             InitializeComponent();
             _routeDatabase = routeDatabase;
+            _supabase = supabase;
         }
 
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+            await _supabase.SyncRoutesFromSupabaseAsync(_routeDatabase);
             routesCollection.ItemsSource = await _routeDatabase.GetAllRoutesAsync();
         }
 

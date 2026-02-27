@@ -2,9 +2,12 @@
 {
     public partial class App : Application
     {
-        public App()
+        private readonly SupabaseService _supabase;
+
+        public App(SupabaseService supabase)
         {
             InitializeComponent();
+            _supabase = supabase;
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
@@ -21,6 +24,12 @@
             return new Window(new AppShell());
         }
 
-
+        protected override async void OnStart()
+        {
+            base.OnStart();
+            var restored = await _supabase.RestoreSessionAsync();
+            if (restored)
+                await Shell.Current.GoToAsync("//HomePage");
+        }
     }
 }

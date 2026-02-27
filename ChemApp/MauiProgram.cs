@@ -34,14 +34,20 @@ namespace ChemApp
 
             // Register shared services
             builder.Services.AddSingleton<CustomerDirectory>();
+            builder.Services.AddSingleton<SupabaseService>();
 
             // Register pages with dependency injection
+            builder.Services.AddTransient<LoginPage>();
             builder.Services.AddSingleton<HomePage>();
             builder.Services.AddSingleton<MainPage>();
             builder.Services.AddSingleton<CustomersPage>();
-            builder.Services.AddTransient<LogViewerPage>();
+            builder.Services.AddTransient<LogViewerPage>(s =>
+                new LogViewerPage(
+                    s.GetRequiredService<ChemicalLogDatabase>(),
+                    s.GetRequiredService<CustomerDirectory>()));
             builder.Services.AddTransient<EditLogPage>();
             builder.Services.AddTransient<SaltSystemPage>();
+            builder.Services.AddTransient<EditCustomerPage>();
             builder.Services.AddSingleton<RoutesPage>();
             builder.Services.AddTransient<RouteDetailPage>();
             builder.Services.AddTransient<RouteStopDetailPage>();

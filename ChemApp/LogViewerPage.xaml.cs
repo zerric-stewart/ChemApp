@@ -5,48 +5,61 @@ namespace ChemApp;
 public partial class LogViewerPage : ContentPage
 {
     private readonly ChemicalLogDatabase _database;
+    private readonly CustomerDirectory _customerDirectory;
 
-    private List<ChemicalLog> allLogs = new();
-    private ObservableCollection<ChemicalLog> filteredLogs = new();
+    private List<ChemicalLog> _allLogs = new();
+    private readonly ObservableCollection<ChemicalLog> _filteredLogs = new();
 
-    public LogViewerPage(ChemicalLogDatabase database)
+    public LogViewerPage(ChemicalLogDatabase database, CustomerDirectory customerDirectory)
     {
         InitializeComponent();
         _database = database;
-
-        logListView.ItemsSource = filteredLogs;
+        _customerDirectory = customerDirectory;
+        logListView.ItemsSource = _filteredLogs;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
 
-        allLogs = await _database.GetLogsAsync();
+        _allLogs = await _database.GetLogsAsync();
 
-        var customerNames = allLogs.Select(l => l.Name).Distinct().ToList();
         var previousSelection = customerPicker.SelectedItem?.ToString();
-        customerPicker.ItemsSource = customerNames;
 
-        // Re-apply filter if a customer was already selected
-        if (previousSelection != null && customerNames.Contains(previousSelection))
+        customerPicker.ItemsSource = _customerDirectory.Customers
+            .Select(c => c.Name)
+            .OrderBy(n => n)
+            .ToList();
+
+        if (previousSelection != null)
         {
             customerPicker.SelectedItem = previousSelection;
-            filteredLogs.Clear();
-            foreach (var log in allLogs.Where(l => l.Name == previousSelection))
-                filteredLogs.Add(log);
+            ApplyFilter(previousSelection);
         }
     }
 
     private void OnCustomerSelected(object sender, EventArgs e)
     {
-        var selectedName = customerPicker.SelectedItem?.ToString();
-        if (string.IsNullOrWhiteSpace(selectedName))
-            return;
+        var name = customerPicker.SelectedItem?.ToString();
+        if (string.IsNullOrEmpty(name)) return;
+        ApplyFilter(name);
+    }
 
-        filteredLogs.Clear();
+    private void ApplyFilter(string customerName)
+    {
+        _filteredLogs.Clear();
+        foreach (var log in _allLogs.Where(l => l.Name == customerName))
+            _filteredLogs.Add(log);
 
-        foreach (var log in allLogs.Where(l => l.Name == selectedName))
-            filteredLogs.Add(log);
+        var profile = _customerDirectory.Customers.FirstOrDefault(c => c.Name == customerName);
+        if (profile != null)
+        {
+            customerNameLabel.Text = profile.Name;
+            customerPlanLabel.Text = profile.ServicePlan;
+            customerLocationLabel.Text = profile.Location;
+            logCountLabel.Text = $"{_filteredLogs.Count} log{(_filteredLogs.Count == 1 ? "" : "s")}";
+            customerInfoFrame.IsVisible = true;
+        }
     }
 
     private async void OnLogSelected(object sender, SelectionChangedEventArgs e)
@@ -54,14 +67,11 @@ public partial class LogViewerPage : ContentPage
         var selectedLog = e.CurrentSelection.FirstOrDefault() as ChemicalLog;
         if (selectedLog == null) return;
 
-        // Optionally navigate to an EditPage � or just repopulate fields
         await Shell.Current.GoToAsync(nameof(EditLogPage), true, new Dictionary<string, object>
         {
             { "Log", selectedLog }
         });
 
-
-        // Deselect item
         logListView.SelectedItem = null;
     }
 
@@ -73,11 +83,9 @@ public partial class LogViewerPage : ContentPage
             if (!confirm) return;
 
             await _database.DeleteLogAsync(logToDelete);
-
-            // Update local list
-            allLogs.Remove(logToDelete);
-            filteredLogs.Remove(logToDelete);
+            _allLogs.Remove(logToDelete);
+            _filteredLogs.Remove(logToDelete);
+            logCountLabel.Text = $"{_filteredLogs.Count} log{(_filteredLogs.Count == 1 ? "" : "s")}";
         }
     }
-
 }

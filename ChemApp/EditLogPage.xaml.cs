@@ -4,6 +4,7 @@ namespace ChemApp;
 public partial class EditLogPage : ContentPage
 {
     private readonly ChemicalLogDatabase _database;
+    private readonly SupabaseService _supabase;
     private ChemicalLog? _log;
 
     public ChemicalLog? Log
@@ -31,10 +32,11 @@ public partial class EditLogPage : ContentPage
         }
     }
 
-    public EditLogPage(ChemicalLogDatabase database)
+    public EditLogPage(ChemicalLogDatabase database, SupabaseService supabase)
     {
         InitializeComponent();
         _database = database;
+        _supabase = supabase;
     }
 
     private async void OnSaveClicked(object sender, EventArgs e)
@@ -63,6 +65,19 @@ public partial class EditLogPage : ContentPage
         _log.FilterAction = filterPicker.SelectedItem?.ToString() ?? "";
 
         await _database.UpdateLogAsync(_log);
+
+        if (_log.IsSynced && !string.IsNullOrEmpty(_log.RemoteId))
+            await _supabase.UpdateLogAsync(_log);
+        else
+        {
+            var remoteId = await _supabase.InsertLogAsync(_log);
+            if (remoteId != null)
+            {
+                _log.RemoteId = remoteId;
+                _log.IsSynced = true;
+                await _database.UpdateLogAsync(_log);
+            }
+        }
 
         await DisplayAlert("Success", "Log updated successfully!", "OK");
         await Shell.Current.GoToAsync("..");

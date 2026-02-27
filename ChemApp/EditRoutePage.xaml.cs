@@ -13,6 +13,7 @@ namespace ChemApp
     {
         private readonly RouteDatabase _routeDatabase;
         private readonly CustomerDirectory _customerDirectory;
+        private readonly SupabaseService _supabase;
 
         private int _routeId;
         private bool _isEditMode;
@@ -29,11 +30,12 @@ namespace ChemApp
             }
         }
 
-        public EditRoutePage(RouteDatabase routeDatabase, CustomerDirectory customerDirectory)
+        public EditRoutePage(RouteDatabase routeDatabase, CustomerDirectory customerDirectory, SupabaseService supabase)
         {
             InitializeComponent();
             _routeDatabase = routeDatabase;
             _customerDirectory = customerDirectory;
+            _supabase = supabase;
         }
 
         protected override async void OnAppearing()
@@ -50,6 +52,7 @@ namespace ChemApp
             {
                 pageTitleLabel.Text = "Edit Route";
                 Title = "Edit Route";
+                deleteRouteButton.IsVisible = true;
 
                 var routes = await _routeDatabase.GetAllRoutesAsync();
                 _existingRoute = routes.FirstOrDefault(r => r.Id == _routeId);
@@ -141,23 +144,53 @@ namespace ChemApp
             }
 
             int routeId;
+            RouteModel savedRoute;
             if (_isEditMode && _existingRoute != null)
             {
                 _existingRoute.Name = name;
                 _existingRoute.DayOfWeek = day;
                 await _routeDatabase.UpdateRouteAsync(_existingRoute);
+                await _supabase.UpdateRouteAsync(_existingRoute);
                 routeId = _existingRoute.Id;
+                savedRoute = _existingRoute;
             }
             else
             {
                 var newRoute = new RouteModel { Name = name, DayOfWeek = day };
                 await _routeDatabase.SaveRouteAsync(newRoute);
+                var remoteId = await _supabase.InsertRouteAsync(newRoute);
+                if (remoteId != null)
+                {
+                    newRoute.RemoteId = remoteId;
+                    await _routeDatabase.UpdateRouteAsync(newRoute);
+                }
                 routeId = newRoute.Id;
+                savedRoute = newRoute;
             }
 
             var stopList = _stops.Select(s => new RouteStop { CustomerName = s.CustomerName }).ToList();
             await _routeDatabase.ReplaceStopsForRouteAsync(routeId, stopList);
 
+            if (!string.IsNullOrEmpty(savedRoute.RemoteId))
+            {
+                var syncedStops = await _routeDatabase.GetStopsForRouteAsync(routeId);
+                await _supabase.PushStopsToSupabaseAsync(savedRoute.RemoteId, syncedStops);
+            }
+
+            await Shell.Current.GoToAsync("..");
+        }
+
+        private async void OnDeleteRouteClicked(object sender, EventArgs e)
+        {
+            if (_existingRoute == null) return;
+
+            bool confirm = await DisplayAlert("Delete", $"Delete route '{_existingRoute.Name}'?", "Delete", "Cancel");
+            if (!confirm) return;
+
+            if (!string.IsNullOrEmpty(_existingRoute.RemoteId))
+                await _supabase.DeleteRouteAsync(_existingRoute.RemoteId);
+
+            await _routeDatabase.DeleteRouteAsync(_existingRoute);
             await Shell.Current.GoToAsync("..");
         }
     }
