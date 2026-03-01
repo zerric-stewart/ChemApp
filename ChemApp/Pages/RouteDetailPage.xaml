@@ -4,8 +4,8 @@
              x:Class="ChemApp.RouteDetailPage"
              Title="Route Detail">
 
-    <Grid RowDefinitions="Auto,*">
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Padding="16,12">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Padding="16,12,16,4">
             <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
                 <Label x:Name="routeNameLabel" FontSize="22" FontAttributes="Bold" />
                 <Label x:Name="routeDayLabel" Opacity="0.6" FontSize="14" />
@@ -23,7 +23,27 @@
                     VerticalOptions="Center" />
         </Grid>
 
-        <CollectionView Grid.Row="1"
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Padding="16,0,16,8" ColumnSpacing="8">
+            <Button x:Name="markCompleteButton"
+                    Grid.Column="0"
+                    Text="Mark Complete Today"
+                    Clicked="OnMarkCompleteClicked"
+                    CornerRadius="6"
+                    FontSize="13"
+                    Padding="10,6" />
+            <Button Grid.Column="1"
+                    Text="History"
+                    Clicked="OnViewHistoryClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource Primary}"
+                    BorderColor="{DynamicResource Primary}"
+                    BorderWidth="1"
+                    CornerRadius="6"
+                    FontSize="13"
+                    Padding="10,6" />
+        </Grid>
+
+        <CollectionView Grid.Row="2"
                         x:Name="stopsCollection"
                         Margin="16,0,16,16"
                         SelectionMode="None">

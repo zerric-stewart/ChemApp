@@ -12,6 +12,7 @@ namespace ChemApp
             Routing.RegisterRoute(nameof(LogViewerPage), typeof(LogViewerPage));
             Routing.RegisterRoute(nameof(CustomersPage), typeof(CustomersPage));
             Routing.RegisterRoute(nameof(HomePage), typeof(HomePage));
+            Routing.RegisterRoute(nameof(RouteHistoryPage), typeof(RouteHistoryPage));
         }
     }
 }

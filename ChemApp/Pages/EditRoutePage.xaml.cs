@@ -59,8 +59,7 @@ namespace ChemApp
                 if (_existingRoute != null)
                 {
                     routeNameEntry.Text = _existingRoute.Name;
-                    var days = (List<string>)dayPicker.ItemsSource;
-                    dayPicker.SelectedIndex = days.IndexOf(_existingRoute.DayOfWeek);
+                    dayPicker.SelectedItem = _existingRoute.DayOfWeek;
                 }
 
                 var dbStops = await _routeDatabase.GetStopsForRouteAsync(_routeId);

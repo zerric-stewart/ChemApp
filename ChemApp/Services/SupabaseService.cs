@@ -11,6 +11,7 @@ public class SupabaseService
     private string? _accessToken;
     private string? _refreshToken;
     public bool IsAuthenticated => !string.IsNullOrEmpty(_accessToken);
+    public string? CurrentUser { get; private set; }
 
     public SupabaseService()
     {
@@ -41,6 +42,14 @@ public class SupabaseService
             SetSession(accessToken, refreshToken);
             await SecureStorage.SetAsync("access_token", accessToken);
             if (refreshToken != null) await SecureStorage.SetAsync("refresh_token", refreshToken);
+
+            // Derive display username from email (strip @chemapp.local suffix)
+            if (email.EndsWith("@chemapp.local"))
+                CurrentUser = email[..email.IndexOf('@')];
+            else
+                CurrentUser = email;
+            await SecureStorage.SetAsync("current_user", CurrentUser);
+
             return true;
         }
         catch { return false; }
@@ -68,6 +77,8 @@ public class SupabaseService
     {
         try
         {
+            CurrentUser = await SecureStorage.GetAsync("current_user");
+
             var refreshToken = await SecureStorage.GetAsync("refresh_token");
             if (!string.IsNullOrEmpty(refreshToken) && await RefreshTokenAsync(refreshToken))
                 return true;
@@ -116,6 +127,8 @@ public class SupabaseService
         {
             SecureStorage.Remove("access_token");
             SecureStorage.Remove("refresh_token");
+            SecureStorage.Remove("current_user");
+            CurrentUser = null;
             ClearSession();
         }
     }
@@ -176,6 +189,66 @@ public class SupabaseService
         {
             return false;
         }
+    }
+
+    public async Task<List<ChemicalLog>> GetLogsForCustomerAsync(string customerName)
+    {
+        try
+        {
+            var encoded = Uri.EscapeDataString(customerName);
+            var response = await _http.GetAsync(
+                $"/rest/v1/chemical_logs?name=eq.{encoded}&order=date.desc&select=*");
+            if (!response.IsSuccessStatusCode) return new();
+
+            var json = await response.Content.ReadAsStringAsync();
+            var payloads = JsonSerializer.Deserialize<List<RemoteLogPayload>>(json) ?? new();
+
+            return payloads.Select(p => new ChemicalLog
+            {
+                RemoteId = p.Id,
+                Name = p.Name ?? string.Empty,
+                Date = p.Date,
+                Notes = p.Notes,
+                Bleach = p.Bleach,
+                Salt = p.Salt,
+                Chlorine = p.Chlorine,
+                ChlorineAdded = p.ChlorineAdded,
+                PH = p.Ph,
+                Renew = p.Renew,
+                SpaUp = p.SpaUp,
+                SpaDown = p.SpaDown,
+                FoamDown = p.FoamDown,
+                Clarify = p.Clarify,
+                MetalGon = p.MetalGon,
+                AddedWater = p.AddedWater,
+                FilterAction = p.FilterAction,
+                Technician = p.Technician,
+                IsSynced = true
+            }).ToList();
+        }
+        catch { return new(); }
+    }
+
+    private class RemoteLogPayload
+    {
+        [JsonPropertyName("id")] public string? Id { get; init; }
+        [JsonPropertyName("name")] public string? Name { get; init; }
+        [JsonPropertyName("date")] public DateTime Date { get; init; }
+        [JsonPropertyName("notes")] public string? Notes { get; init; }
+        [JsonPropertyName("bleach")] public double Bleach { get; init; }
+        [JsonPropertyName("salt")] public double Salt { get; init; }
+        [JsonPropertyName("chlorine")] public double Chlorine { get; init; }
+        [JsonPropertyName("chlorine_added")] public double ChlorineAdded { get; init; }
+        [JsonPropertyName("ph")] public double Ph { get; init; }
+        [JsonPropertyName("renew")] public double Renew { get; init; }
+        [JsonPropertyName("spa_up")] public double SpaUp { get; init; }
+        [JsonPropertyName("spa_down")] public double SpaDown { get; init; }
+        [JsonPropertyName("foam_down")] public bool FoamDown { get; init; }
+        [JsonPropertyName("clarify")] public bool Clarify { get; init; }
+        [JsonPropertyName("metal_gon")] public bool MetalGon { get; init; }
+        [JsonPropertyName("added_water")] public bool AddedWater { get; init; }
+        [JsonPropertyName("filter_action")] public string? FilterAction { get; init; }
+        [JsonPropertyName("technician")] public string? Technician { get; init; }
     }
 
     public async Task SyncPendingLogsAsync(ChemicalLogDatabase logDatabase)
@@ -430,6 +503,69 @@ public class SupabaseService
         [JsonPropertyName("position")] public int Position { get; init; }
     }
 
+    // ── Route Completions ─────────────────────────────────────────────────
+
+    public async Task<string?> InsertRouteCompletionAsync(RouteCompletion completion)
+    {
+        try
+        {
+            var request = new HttpRequestMessage(HttpMethod.Post, "/rest/v1/route_completions");
+            request.Headers.Add("Prefer", "return=representation");
+            request.Content = JsonContent.Create(new
+            {
+                route_remote_id = completion.RouteRemoteId,
+                completed_date = completion.CompletedDate.ToString("yyyy-MM-dd"),
+                technician = completion.Technician,
+                notes = completion.Notes
+            });
+            var response = await _http.SendAsync(request);
+            if (!response.IsSuccessStatusCode) return null;
+
+            var json = await response.Content.ReadAsStringAsync();
+            using var doc = JsonDocument.Parse(json);
+            var arr = doc.RootElement;
+            if (arr.ValueKind == JsonValueKind.Array && arr.GetArrayLength() > 0)
+                return arr[0].GetProperty("id").GetString();
+
+            return null;
+        }
+        catch { return null; }
+    }
+
+    public async Task<List<RouteCompletion>> GetRouteCompletionsAsync(string routeRemoteId)
+    {
+        try
+        {
+            var encoded = Uri.EscapeDataString(routeRemoteId);
+            var response = await _http.GetAsync(
+                $"/rest/v1/route_completions?route_remote_id=eq.{encoded}&order=completed_date.desc&select=*");
+            if (!response.IsSuccessStatusCode) return new();
+
+            var json = await response.Content.ReadAsStringAsync();
+            var payloads = JsonSerializer.Deserialize<List<RemoteCompletionPayload>>(json) ?? new();
+
+            return payloads.Select(p => new RouteCompletion
+            {
+                RemoteId = p.Id,
+                RouteRemoteId = p.RouteRemoteId ?? string.Empty,
+                CompletedDate = p.CompletedDate,
+                Technician = p.Technician,
+                Notes = p.Notes,
+                IsSynced = true
+            }).ToList();
+        }
+        catch { return new(); }
+    }
+
+    private class RemoteCompletionPayload
+    {
+        [JsonPropertyName("id")] public string? Id { get; init; }
+        [JsonPropertyName("route_remote_id")] public string? RouteRemoteId { get; init; }
+        [JsonPropertyName("completed_date")] public DateTime CompletedDate { get; init; }
+        [JsonPropertyName("technician")] public string? Technician { get; init; }
+        [JsonPropertyName("notes")] public string? Notes { get; init; }
+    }
+
     // ── Chemical Logs ─────────────────────────────────────────────────────
 
     private static LogPayload ToPayload(ChemicalLog log) => new()
@@ -449,7 +585,8 @@ public class SupabaseService
         Clarify = log.Clarify,
         MetalGon = log.MetalGon,
         AddedWater = log.AddedWater,
-        FilterAction = log.FilterAction
+        FilterAction = log.FilterAction,
+        Technician = log.Technician
     };
 
     private class LogPayload
@@ -470,5 +607,6 @@ public class SupabaseService
         [JsonPropertyName("metal_gon")] public bool MetalGon { get; init; }
         [JsonPropertyName("added_water")] public bool AddedWater { get; init; }
         [JsonPropertyName("filter_action")] public string? FilterAction { get; init; }
+        [JsonPropertyName("technician")] public string? Technician { get; init; }
     }
 }

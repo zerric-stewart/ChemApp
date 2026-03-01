@@ -13,6 +13,12 @@
             <Label Text="Notes" />
             <Editor x:Name="notesEditor" Placeholder="Visit notes, special instructions, or observations" AutoSize="TextChanges" />
 
+            <Label Text="Bleach (oz)" />
+            <Entry x:Name="bleachEntry" Keyboard="Numeric" />
+
+            <Label Text="Salt (lbs)" />
+            <Entry x:Name="saltEntry" Keyboard="Numeric" />
+
             <Label Text="Chlorine Reading (ppm)" />
             <Entry x:Name="chlorineEntry" Keyboard="Numeric" />
 

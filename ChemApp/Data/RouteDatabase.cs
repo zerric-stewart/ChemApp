@@ -14,6 +14,7 @@ namespace ChemApp
             _database = new SQLiteAsyncConnection(dbPath);
             _database.CreateTableAsync<RouteModel>().Wait();
             _database.CreateTableAsync<RouteStop>().Wait();
+            _database.CreateTableAsync<RouteCompletion>().Wait();
         }
 
         public Task<List<RouteModel>> GetAllRoutesAsync() =>
@@ -47,6 +48,26 @@ namespace ChemApp
 
         public Task<int> DeleteStopAsync(RouteStop stop) =>
             _database.DeleteAsync(stop);
+
+        public Task<List<RouteCompletion>> GetCompletionsForRouteAsync(string routeRemoteId) =>
+            _database.Table<RouteCompletion>()
+                     .Where(c => c.RouteRemoteId == routeRemoteId)
+                     .OrderByDescending(c => c.CompletedDate)
+                     .ToListAsync();
+
+        public Task<RouteCompletion?> GetCompletionForTodayAsync(string routeRemoteId)
+        {
+            var today = DateTime.Today;
+            return _database.Table<RouteCompletion>()
+                            .Where(c => c.RouteRemoteId == routeRemoteId && c.CompletedDate == today)
+                            .FirstOrDefaultAsync();
+        }
+
+        public Task<int> SaveCompletionAsync(RouteCompletion completion) =>
+            _database.InsertAsync(completion);
+
+        public Task<int> UpdateCompletionAsync(RouteCompletion completion) =>
+            _database.UpdateAsync(completion);
 
         public async Task ReplaceStopsForRouteAsync(int routeId, List<RouteStop> stops)
         {

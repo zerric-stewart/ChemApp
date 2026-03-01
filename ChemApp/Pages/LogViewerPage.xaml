@@ -6,6 +6,7 @@
              Title="Service History">
     <ContentPage.Resources>
         <local:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+        <local:DoubleNotZeroConverter x:Key="DoubleNotZeroConverter" />
     </ContentPage.Resources>
 
     <VerticalStackLayout Padding="20" Spacing="12">
@@ -90,9 +91,26 @@
                                     </VerticalStackLayout>
                                 </Grid>
 
+                                <!-- Salt system fields — only visible when set -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8"
+                                      IsVisible="{Binding Bleach, Converter={x:StaticResource DoubleNotZeroConverter}}">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="BLEACH" FontSize="10" Opacity="0.5" />
+                                        <Label Text="{Binding Bleach, StringFormat='{0} oz'}" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="SALT" FontSize="10" Opacity="0.5" />
+                                        <Label Text="{Binding Salt, StringFormat='{0} lbs'}" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                </Grid>
+
                                 <Label Text="{Binding Notes}" Opacity="0.65" FontSize="13"
                                        LineBreakMode="WordWrap"
                                        IsVisible="{Binding Notes, Converter={x:StaticResource StringNotEmptyConverter}}" />
+
+                                <Label Text="{Binding Technician, StringFormat='by {0}'}"
+                                       Opacity="0.45" FontSize="11"
+                                       IsVisible="{Binding Technician, Converter={x:StaticResource StringNotEmptyConverter}}" />
 
                             </VerticalStackLayout>
                         </Frame>

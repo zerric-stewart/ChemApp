@@ -26,6 +26,9 @@ namespace ChemApp
         public Task<List<ChemicalLog>> GetUnsyncedLogsAsync() =>
             _database.Table<ChemicalLog>().Where(l => !l.IsSynced).ToListAsync();
 
+        public Task<ChemicalLog?> GetLogByRemoteIdAsync(string remoteId) =>
+            _database.Table<ChemicalLog>().Where(l => l.RemoteId == remoteId).FirstOrDefaultAsync();
+
         public Task<int> SaveLogAsync(ChemicalLog log) =>
             _database.InsertAsync(log);
 

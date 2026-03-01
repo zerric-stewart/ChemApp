@@ -63,6 +63,7 @@ namespace ChemApp
                 MetalGon = metalGonSwitch.IsToggled,
                 AddedWater = addedWaterSwitch.IsToggled,
                 FilterAction = selectedFilter,
+                Technician = _supabase.CurrentUser,
                 IsSynced = false
             };
 

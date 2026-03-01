@@ -44,7 +44,8 @@ namespace ChemApp
             builder.Services.AddTransient<LogViewerPage>(s =>
                 new LogViewerPage(
                     s.GetRequiredService<ChemicalLogDatabase>(),
-                    s.GetRequiredService<CustomerDirectory>()));
+                    s.GetRequiredService<CustomerDirectory>(),
+                    s.GetRequiredService<SupabaseService>()));
             builder.Services.AddTransient<EditLogPage>();
             builder.Services.AddTransient<SaltSystemPage>();
             builder.Services.AddTransient<EditCustomerPage>();
@@ -54,6 +55,7 @@ namespace ChemApp
             builder.Services.AddTransient<RouteChlorineLogPage>();
             builder.Services.AddTransient<RouteSaltLogPage>();
             builder.Services.AddTransient<EditRoutePage>();
+            builder.Services.AddTransient<RouteHistoryPage>();
 
 
             return builder.Build();

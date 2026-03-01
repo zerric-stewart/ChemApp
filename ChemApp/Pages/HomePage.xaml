@@ -6,7 +6,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="24" Spacing="18">
             <VerticalStackLayout Spacing="4">
-                <Label Text="ChemApp" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource Primary}" />
+                <Label Text="RC Pool &amp; Spa" FontSize="28" FontAttributes="Bold" TextColor="{DynamicResource Primary}" />
                 <Label Text="Run your routes, check customers, and keep chemical records up to date." FontSize="16" TextColor="{DynamicResource SecondaryTextColor}" />
             </VerticalStackLayout>
 

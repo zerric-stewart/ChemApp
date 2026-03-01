@@ -8,7 +8,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="36" Spacing="14" VerticalOptions="Center">
 
-            <Label Text="ChemApp" FontSize="36" FontAttributes="Bold"
+            <Label Text="RC Pool &amp; Spa" FontSize="36" FontAttributes="Bold"
                    TextColor="{DynamicResource Primary}" HorizontalOptions="Center" />
             <Label Text="Sign in to continue" HorizontalOptions="Center"
                    Opacity="0.6" Margin="0,0,0,20" />

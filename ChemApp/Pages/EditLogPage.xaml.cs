@@ -17,6 +17,8 @@ public partial class EditLogPage : ContentPage
             {
                 nameEntry.Text = _log.Name;
                 notesEditor.Text = _log.Notes;
+                bleachEntry.Text = _log.Bleach.ToString();
+                saltEntry.Text = _log.Salt.ToString();
                 chlorineEntry.Text = _log.Chlorine.ToString();
                 chlorineAddedEntry.Text = _log.ChlorineAdded.ToString();
                 phEntry.Text = _log.PH.ToString();
@@ -45,6 +47,10 @@ public partial class EditLogPage : ContentPage
 
         _log.Name = nameEntry.Text;
         _log.Notes = notesEditor.Text;
+        if (double.TryParse(bleachEntry.Text, out var bleach))
+            _log.Bleach = bleach;
+        if (double.TryParse(saltEntry.Text, out var salt))
+            _log.Salt = salt;
         if (double.TryParse(chlorineEntry.Text, out var chlorine))
             _log.Chlorine = chlorine;
         if (double.TryParse(chlorineAddedEntry.Text, out var chlorineAdded))
@@ -63,6 +69,7 @@ public partial class EditLogPage : ContentPage
         _log.MetalGon = metalGonSwitch.IsToggled;
         _log.AddedWater = addedWaterSwitch.IsToggled;
         _log.FilterAction = filterPicker.SelectedItem?.ToString() ?? "";
+        _log.Technician ??= _supabase.CurrentUser;
 
         await _database.UpdateLogAsync(_log);
 

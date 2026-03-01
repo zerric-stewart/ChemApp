@@ -51,6 +51,7 @@ public partial class SaltSystemPage : ContentPage
             MetalGon = metalGonSwitch.IsToggled,
             AddedWater = addedWaterSwitch.IsToggled,
             FilterAction = selectedFilter,
+            Technician = _supabase.CurrentUser,
             IsSynced = false
         };
 
