@@ -11,7 +11,7 @@
                 <Label Text="Capture readings, chemicals added, and filter work in one pass." Opacity="0.7" />
             </VerticalStackLayout>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Visit details" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
@@ -21,7 +21,7 @@
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="4">
                             <Label Text="Date" />
-                            <Frame BorderColor="{DynamicResource Primary}" CornerRadius="8" Padding="8" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                            <Frame BorderColor="{DynamicResource Primary}" CornerRadius="8" Padding="8">
                                 <Label x:Name="dateLabel" />
                             </Frame>
                         </VerticalStackLayout>
@@ -29,14 +29,14 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Notes" FontAttributes="Bold" />
                     <Editor x:Name="notesEditor" Placeholder="Visit notes, special instructions, or observations" AutoSize="TextChanges" />
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Readings" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
@@ -68,7 +68,7 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Water care" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
@@ -92,7 +92,7 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Filters" FontAttributes="Bold" />
                     <Picker x:Name="filtersPicker" Title="Select action">

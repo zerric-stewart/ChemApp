@@ -49,29 +49,21 @@
                         SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame CornerRadius="10" Padding="12" Margin="0,5" HasShadow="True"
-                           BackgroundColor="{DynamicResource CardBackgroundColor}">
+                    <Frame CornerRadius="10" Padding="16" Margin="0,5" HasShadow="True">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnStopTapped" CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
                         <Grid ColumnDefinitions="*,Auto">
                             <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
                                 <Label Text="{Binding CustomerName}" FontAttributes="Bold" FontSize="15" />
                                 <Label Text="{Binding ServicePlan}" Opacity="0.6" FontSize="13" />
                             </VerticalStackLayout>
-
-                            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
-                                <Label Text="✓"
-                                       FontSize="20"
-                                       TextColor="Green"
-                                       IsVisible="{Binding IsCompleted}"
-                                       VerticalOptions="Center" />
-                                <Button Text="View"
-                                        FontSize="13"
-                                        Padding="10,6"
-                                        BackgroundColor="{DynamicResource Primary}"
-                                        TextColor="White"
-                                        CornerRadius="6"
-                                        CommandParameter="{Binding .}"
-                                        Clicked="OnStopTapped" />
-                            </HorizontalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="✓"
+                                   FontSize="20"
+                                   TextColor="Green"
+                                   IsVisible="{Binding IsCompleted}"
+                                   VerticalOptions="Center" />
                         </Grid>
                     </Frame>
                 </DataTemplate>

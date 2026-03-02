@@ -86,9 +86,9 @@ namespace ChemApp
             stopsCollection.ItemsSource = viewModels;
         }
 
-        private async void OnStopTapped(object sender, EventArgs e)
+        private async void OnStopTapped(object sender, TappedEventArgs e)
         {
-            if (sender is Button btn && btn.CommandParameter is RouteStopViewModel vm)
+            if (e.Parameter is RouteStopViewModel vm)
             {
                 var encodedName = Uri.EscapeDataString(vm.CustomerName);
                 await Shell.Current.GoToAsync($"{nameof(RouteStopDetailPage)}?CustomerName={encodedName}&RouteId={_routeId}");

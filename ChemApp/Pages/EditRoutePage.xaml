@@ -11,7 +11,7 @@
                 <Label Text="Configure route name, day, and stop order." Opacity="0.6" />
             </VerticalStackLayout>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Route details" FontAttributes="Bold" />
                     <VerticalStackLayout Spacing="4">
@@ -37,7 +37,7 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Add customer stop" FontAttributes="Bold" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -53,7 +53,7 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="Stops (in order)" FontAttributes="Bold" />
                     <Label Text="Use the ↑ ↓ buttons to reorder." Opacity="0.5" FontSize="12" />

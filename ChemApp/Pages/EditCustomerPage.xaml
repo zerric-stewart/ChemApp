@@ -6,7 +6,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14">
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Name" />
                     <Entry x:Name="nameEntry" Placeholder="Customer name" />

@@ -17,7 +17,7 @@
         <CollectionView x:Name="customerList" ItemsSource="{Binding Customers}" SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame CornerRadius="12" Padding="14" Margin="0,4" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+                    <Frame CornerRadius="12" Padding="14" Margin="0,4" HasShadow="True">
                         <Frame.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnCustomerTapped" CommandParameter="{Binding .}" />
                         </Frame.GestureRecognizers>

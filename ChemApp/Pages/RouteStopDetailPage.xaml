@@ -11,14 +11,14 @@
                 <Label x:Name="servicePlanLabel" Opacity="0.6" FontSize="15" />
             </VerticalStackLayout>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Location" FontAttributes="Bold" />
                     <Label x:Name="locationLabel" />
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Contact" FontAttributes="Bold" />
                     <Label x:Name="contactLabel" />
@@ -26,14 +26,14 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Notes" FontAttributes="Bold" />
                     <Label x:Name="notesLabel" />
                 </VerticalStackLayout>
             </Frame>
 
-            <Frame CornerRadius="12" Padding="14" HasShadow="True" BackgroundColor="{DynamicResource CardBackgroundColor}">
+            <Frame CornerRadius="12" Padding="14" HasShadow="True">
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Service type" FontAttributes="Bold" />
                     <Label x:Name="dataSheetLabel" />

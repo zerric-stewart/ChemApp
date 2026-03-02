@@ -24,15 +24,9 @@ namespace ChemApp
             await Shell.Current.GoToAsync(nameof(EditRoutePage));
         }
 
-        private async void OnEditRouteClicked(object sender, EventArgs e)
+        private async void OnRouteCardTapped(object sender, TappedEventArgs e)
         {
-            if (sender is Button btn && btn.CommandParameter is RouteModel route)
-                await Shell.Current.GoToAsync($"{nameof(EditRoutePage)}?RouteId={route.Id}");
-        }
-
-        private async void OnViewRouteClicked(object sender, EventArgs e)
-        {
-            if (sender is Button btn && btn.CommandParameter is RouteModel route)
+            if (e.Parameter is RouteModel route)
                 await Shell.Current.GoToAsync($"{nameof(RouteDetailPage)}?RouteId={route.Id}");
         }
     }

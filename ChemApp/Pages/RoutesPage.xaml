@@ -17,38 +17,14 @@
                         SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame CornerRadius="10" Padding="12" Margin="0,6" HasShadow="True"
-                           BackgroundColor="{DynamicResource CardBackgroundColor}">
-                        <Grid ColumnDefinitions="*,Auto,Auto">
-                            <VerticalStackLayout Grid.Column="0" Spacing="2"
-                                                 VerticalOptions="Center">
-                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
-                                <Label Text="{Binding DayOfWeek}" Opacity="0.6" FontSize="13" />
-                            </VerticalStackLayout>
-
-                            <Button Grid.Column="1"
-                                    Text="Edit"
-                                    FontSize="13"
-                                    Padding="10,6"
-                                    Margin="4,0"
-                                    BackgroundColor="Transparent"
-                                    TextColor="{DynamicResource Primary}"
-                                    BorderColor="{DynamicResource Primary}"
-                                    BorderWidth="1"
-                                    CornerRadius="6"
-                                    CommandParameter="{Binding .}"
-                                    Clicked="OnEditRouteClicked" />
-
-                            <Button Grid.Column="2"
-                                    Text="View"
-                                    FontSize="13"
-                                    Padding="10,6"
-                                    BackgroundColor="{DynamicResource Primary}"
-                                    TextColor="White"
-                                    CornerRadius="6"
-                                    CommandParameter="{Binding .}"
-                                    Clicked="OnViewRouteClicked" />
-                        </Grid>
+                    <Frame CornerRadius="10" Padding="16" Margin="0,6" HasShadow="True">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRouteCardTapped" CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding DayOfWeek}" Opacity="0.6" FontSize="13" />
+                        </VerticalStackLayout>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
